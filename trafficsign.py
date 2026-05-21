@@ -303,7 +303,7 @@ class YoloDepthPublisher(Node):
                 if not (0 <= xd < dw and 0 <= yd < dh):
                     continue
                 dist = float(self.latest_depth[yd, xd])
-                published_dist = dist +10.55
+                published_dist = dist +1.055
                 if np.isfinite(dist) and 0.01 < published_dist <= 12.0:
                     signs_to_publish_info.append([track_data['name'], round(published_dist, 2), track_id])
 
